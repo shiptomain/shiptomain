@@ -5,6 +5,7 @@
 Every episode runs Claude Code (and other agents) on a real open-source app, here a 344K-line TypeScript codebase for iOS, Android and web, and shows the commands, the diffs and the numbers. Nothing staged, nothing in an empty folder.
 
 ▶️ **YouTube:** [@ShipToMain](https://www.youtube.com/@ShipToMain) · New episodes Wednesdays and Saturdays, Shorts daily
+
 📸 **Instagram:** [@shiptomain](https://www.instagram.com/shiptomain/)
 
 ## Episodes and their code
