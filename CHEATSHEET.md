@@ -29,5 +29,21 @@ Every line was tested on a real 344K-line TypeScript app ([bluesky-social/social
 | 2 | Call blocked; stderr goes to the agent |
 | 1 (or other) | Error shown, **call still runs** |
 
+## Terms in 1 line
+| Term | Meaning |
+|---|---|
+| **CLAUDE.md** | The file Claude Code reads first in a repo, holding the project's instructions |
+| **AGENTS.md** | A shared instructions file that several coding agents (Codex and others) read |
+| **`@AGENTS.md`** | A line in CLAUDE.md that imports another file's contents |
+| **Hook** | Your own script that Claude Code runs automatically at a set moment |
+| **PreToolUse** | The moment just before the agent runs a tool (edit a file, run a command), when a hook can stop it |
+| **Exit code** | The number a script ends with: 0 = OK; for hooks, 2 = block |
+| **stderr** | A script's error output; on exit 2, Claude Code passes it to the agent as the reason |
+| **Lint** | An automatic code-style and rule checker |
+| **CI** | Checks that run on a server for every change (tests, lint, builds) |
+| **Legacy folder** | Old code kept around but no longer the pattern to copy |
+| **Alias vs relative import** | `#/components/X` (alias) vs `../../X` (relative): two ways to refer to the same file |
+| **`jest.mock('path')`** | A test line that fakes a module, with its path written as plain text |
+
 ---
 New episodes Wednesdays and Saturdays, Shorts daily: **[youtube.com/@ShipToMain](https://www.youtube.com/@ShipToMain)** · Code for every episode: [github.com/shiptomain/social-app](https://github.com/shiptomain/social-app)
