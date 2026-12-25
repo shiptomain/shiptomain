@@ -8,6 +8,8 @@ Every episode runs Claude Code (and other agents) on a real open-source app, her
 
 📸 **Instagram:** [@shiptomain](https://www.instagram.com/shiptomain/)
 
+📄 **Free: [Claude Code Guardrails Cheat Sheet](CHEATSHEET.md)** ([PDF](Claude-Code-Guardrails-Cheat-Sheet.pdf)) · one page, every line tested on a real 344K-line app
+
 ## Episodes and their code
 
 | # | Episode | Code |
