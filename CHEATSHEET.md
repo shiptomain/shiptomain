@@ -1,6 +1,6 @@
 # Claude Code Guardrails Cheat Sheet
 
-**v1 · 25 Dec 2026 · Ship To Main**
+**v2 · 30 Dec 2026 · Ship To Main** · What's new: EP03 hooks live, Ship Tips #1-#3
 Every line was tested on a real 344K-line TypeScript app ([bluesky-social/social-app](https://github.com/bluesky-social/social-app) at commit `ac6fdc4`, 4 Dec 2026), not an empty folder.
 
 ## 1. Rules: one file, written for agents ([EP01](https://youtu.be/vrl7opA14Gw))
@@ -16,11 +16,18 @@ Every line was tested on a real 344K-line TypeScript app ([bluesky-social/social
 - [ ] Read the test **log**, not the agent's summary. *(Summary: 1,315 tests passed. Log: 1,297. An earlier run was added in.)*
 - [ ] Run tests for a folder as `pnpm test <folder>`. With `pnpm test -- <folder>`, flags can be read as file patterns.
 
-## 3. Hooks: guardrails that actually block ([EP03](https://youtube.com/@ShipToMain), Wed 30 Dec)
+## 3. Hooks: guardrails that actually block ([EP03](https://youtu.be/aRwNG8H-NYc))
 - [ ] A PreToolUse hook blocks **only with exit 2**. Exit 0 allows. **Exit 1 shows an error and the call still runs.**
 - [ ] Print the reason to **stderr** on exit 2. Claude Code shows it to the agent, which changes course.
 - [ ] Turn your top 3 AGENTS.md rules into hooks and write a test for each allow and block case.
 - [ ] Hooks see one tool call, not the design. Keep lint and CI as well.
+- [ ] Starter hook + 7 tests to copy: [github.com/shiptomain/claude-hook-guard](https://github.com/shiptomain/claude-hook-guard) (MIT).
+
+## Ship Tips (one per episode)
+- [ ] **#1 (EP01):** Make CLAUDE.md one line: `@AGENTS.md`. One file, every agent.
+- [ ] **#2 (EP02):** Read the test log, not the summary. *(1,315 claimed vs 1,297 in the log.)*
+- [ ] **#3 (EP03):** Before you trust a hook, feed it a call it should block, then `echo $?`. **2 = blocked.** Anything else (1, 0, 127) = the call still runs.
+  `echo '{"tool_name":"Bash","tool_input":{"command":"pnpm intl:compile"}}' | node .claude/hooks/guard.mjs; echo $?` → `2` *(tested on our fork, 885ed32)*
 
 ## Quick reference
 | Exit code from a PreToolUse hook | Result |
